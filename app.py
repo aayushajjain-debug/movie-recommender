@@ -30,7 +30,7 @@ if movie_query:
             selected_title = recommender.get_movie_title(selected_movie_id)
             st.subheader(f"Because you liked: {selected_title}")
 
-            hybrid_recs = recommender.hybrid_recommend(user_id, selected_title, n=10, collab_weight=0.5)
+            hybrid_recs = recommender.hybrid_recommend(user_id, selected_movie_id, n=10, collab_weight=0.5)
 
             if not hybrid_recs:
                 st.info("Not enough data for recommendations. Try another movie or user.")
@@ -43,13 +43,12 @@ if movie_query:
                         st.caption(f"Movie ID: {mid}")
 
                 st.subheader("📚 More Content-Based Similar Movies")
-                content_recs = recommender.content_based_top_n(selected_title, n=20)
+                content_recs = recommender.content_based_top_n(selected_movie_id, n=20)
                 filtered = [(mid, title) for mid, title in content_recs if (mid, title) not in hybrid_recs]
                 cols2 = st.columns(5)
                 for i, (mid, title) in enumerate(filtered[:10]):
                     with cols2[i % 5]:
                         st.markdown(f"**{title}**")
                         st.caption(f"Movie ID: {mid}")
-
 else:
     st.info("👆 Enter a movie title to start")
